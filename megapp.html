@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Friends Celebration 🎉</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+    background: linear-gradient(270deg, #f6d365, #fda085, #a1c4fd, #6a11cb);
+    background-size: 800% 800%;
+    animation: gradientBG 20s ease infinite;
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  p {
+    font-size: 2rem;
+    line-height: 2.5rem;
+    color: white;
+    max-width: 800px;
+    text-shadow: 0 0 10px #fff, 0 0 20px #ff0, 0 0 30px #f0f, 0 0 40px #0ff;
+    animation: colorCycle 6s infinite alternate, glowPulse 2s infinite, bounce 3s infinite;
+  }
+
+  @keyframes colorCycle {
+    0% { color: #FFEB3B; }
+    25% { color: #FF5722; }
+    50% { color: #FF4081; }
+    75% { color: #00BCD4; }
+    100% { color: #E91E63; }
+  }
+
+  @keyframes glowPulse {
+    0% { text-shadow: 0 0 10px #fff,0 0 20px #ff0,0 0 30px #f0f,0 0 40px #0ff; }
+    50% { text-shadow: 0 0 20px #fff,0 0 30px #ff0,0 0 40px #f0f,0 0 50px #0ff; }
+    100% { text-shadow: 0 0 10px #fff,0 0 20px #ff0,0 0 30px #f0f,0 0 40px #0ff; }
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .confetti, .sparkle, .trail {
+    position: absolute;
+    will-change: transform, opacity;
+  }
+
+  .confetti {
+    opacity: 0.9;
+  }
+
+  .sparkle {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.8;
+  }
+
+  .trail {
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+<p id="messageDisplay"></p>
+
+<script>
+  const message = "Hey friends! 🎉 You all are amazing! Every moment with you is unforgettable. Stay awesome, laugh a lot, and let’s make more crazy memories together! ❤️";
+  const messageDisplay = document.getElementById("messageDisplay");
+
+  // Typing effect
+  let i = 0;
+  function typeMessage() {
+    if (i < message.length) {
+      messageDisplay.textContent += message.charAt(i);
+      i++;
+      setTimeout(typeMessage, 40);
+    }
+  }
+  typeMessage();
+
+  // Brighter confetti colors
+  function randomColor() {
+    const colors = ['#FF1744','#FF9100','#FFD600','#00E676','#18FFFF','#D500F9','#FF4081','#00BCD4'];
+    return colors[Math.floor(Math.random()*colors.length)];
+  }
+
+  // Confetti with 3D rotation, scale, and trails
+  function createConfetti() {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    const size = Math.random()*12+5;
+    confetti.style.width = size+'px';
+    confetti.style.height = size+'px';
+    confetti.style.left = Math.random()*window.innerWidth+'px';
+    confetti.style.background = randomColor();
+    confetti.style.borderRadius = Math.random()>0.5?'50%':'0';
+    document.body.appendChild(confetti);
+
+    let posY = 0, rotX=0, rotY=0;
+    const speed = 2+Math.random()*3;
+    const rotSpeedX = Math.random()*10;
+    const rotSpeedY = Math.random()*10;
+    const scale = 0.5+Math.random()*1.5;
+
+    const interval = setInterval(()=>{
+      posY += speed;
+      rotX += rotSpeedX;
+      rotY += rotSpeedY;
+      confetti.style.transform = `translateY(${posY}px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${scale})`;
+
+      // trail particle
+      const trail = document.createElement('div');
+      trail.classList.add('trail');
+      trail.style.left = confetti.offsetLeft + 'px';
+      trail.style.top = confetti.offsetTop + 'px';
+      trail.style.background = confetti.style.background;
+      document.body.appendChild(trail);
+      setTimeout(()=>trail.remove(),500);
+
+      if(posY > window.innerHeight){ clearInterval(interval); confetti.remove(); }
+    },20);
+  }
+  setInterval(createConfetti,100);
+
+  // Floating sparkles with trails
+  function createSparkle() {
+    const sparkle = document.createElement('div');
+    sparkle.classList.add('sparkle');
+    const centerX = window.innerWidth/2;
+    const centerY = window.innerHeight/2;
+    sparkle.style.left = centerX + (Math.random()*300-150) + 'px';
+    sparkle.style.top = centerY + (Math.random()*200-100) + 'px';
+    sparkle.style.width = sparkle.style.height = Math.random()*6+2+'px';
+    sparkle.style.opacity = Math.random()*0.5+0.5;
+    document.body.appendChild(sparkle);
+
+    const interval = setInterval(()=>{
+      const dx = Math.random()*4-2;
+      const dy = Math.random()*4-2;
+      sparkle.style.left = parseFloat(sparkle.style.left)+dx+'px';
+      sparkle.style.top = parseFloat(sparkle.style.top)+dy+'px';
+
+      // sparkle trail
+      const trail = document.createElement('div');
+      trail.classList.add('trail');
+      trail.style.left = sparkle.offsetLeft+'px';
+      trail.style.top = sparkle.offsetTop+'px';
+      trail.style.background = '#fff';
+      document.body.appendChild(trail);
+      setTimeout(()=>trail.remove(),500);
+    },50);
+
+    setTimeout(()=>{ clearInterval(interval); sparkle.remove(); },4000);
+  }
+  setInterval(createSparkle,100);
+</script>
+</body>
+</html>
